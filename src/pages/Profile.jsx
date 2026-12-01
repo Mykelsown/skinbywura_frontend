@@ -4,15 +4,9 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { fetchOrders } from "../lib/api.js";
 import { formatNaira } from "../lib/format.js";
+import { STATUS_LABEL } from "../lib/orders.js";
 import "./Account.css";
 
-const STATUS_LABEL = {
-  pending: "Awaiting confirmation",
-  confirmed: "Confirmed",
-  shipped: "Shipped",
-  delivered: "Delivered",
-  cancelled: "Cancelled",
-};
 
 export default function Profile() {
   const { user, loading, logout } = useAuth();
@@ -49,6 +43,9 @@ export default function Profile() {
               <div><dt>Member since</dt><dd>{user.created_at ? new Date(user.created_at).toLocaleDateString() : ""}</dd></div>
             </dl>
             <Link to="/settings" className="btn btn-sm" style={{ marginTop: 18 }}>Edit settings</Link>
+            {user.is_admin && (
+              <Link to="/admin" className="btn btn-sm btn-coral" style={{ marginTop: 18, marginLeft: 10 }}>Shop dashboard</Link>
+            )}
           </div>
 
           <div className="account-card">

@@ -141,3 +141,15 @@ export const resetPassword = ({ token, newPassword }) =>
 
 export const submitContactForm = ({ name, email, topic, message }) =>
   json("/api/contact", { method: "POST", body: { name, email, topic, message }, fallback: "Unable to send your message" });
+
+// ---- Owner dashboard (admin accounts only) ---------------------------------
+
+export const fetchAdminOrders = (status = "") =>
+  json(`/api/admin/orders${status ? `?status=${encodeURIComponent(status)}` : ""}`, {
+    fallback: "Unable to load orders",
+  });
+
+export const updateOrderStatus = (id, status) =>
+  json(`/api/admin/orders/${id}`, { method: "PATCH", body: { status }, fallback: "Unable to update order" });
+
+export const fetchContactMessages = () => json("/api/admin/messages", { fallback: "Unable to load messages" });
