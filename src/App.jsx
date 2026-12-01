@@ -16,6 +16,7 @@ import Profile from "./pages/Profile.jsx";
 import Settings from "./pages/Settings.jsx";
 import Admin from "./pages/Admin.jsx";
 import { Privacy, Terms } from "./pages/Legal.jsx";
+import PaymentCallback from "./pages/PaymentCallback.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/admin" element={<Admin />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/payment/callback" element={<PaymentCallback />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -153,3 +153,24 @@ export const updateOrderStatus = (id, status) =>
   json(`/api/admin/orders/${id}`, { method: "PATCH", body: { status }, fallback: "Unable to update order" });
 
 export const fetchContactMessages = () => json("/api/admin/messages", { fallback: "Unable to load messages" });
+
+// ---- Store config and online payment ------------------------------------------
+
+// { online_payment: boolean }. Treated as all-off if the API cannot be reached.
+export async function fetchStoreConfig() {
+  try {
+    return await json("/api/config", { fallback: "Unable to load settings" });
+  } catch {
+    return { online_payment: false };
+  }
+}
+
+// Returns the Paystack checkout URL to send the customer to.
+export async function startPayment(orderId) {
+  const data = await json(`/api/orders/${orderId}/pay`, { method: "POST", fallback: "Could not start payment" });
+  return data.authorization_url;
+}
+
+// Confirms a payment after Paystack redirects back. Resolves to the updated order.
+export const verifyPayment = (reference) =>
+  json(`/api/payments/verify?reference=${encodeURIComponent(reference)}`, { fallback: "Could not check your payment" });

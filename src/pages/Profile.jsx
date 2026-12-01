@@ -5,6 +5,8 @@ import { useCart } from "../context/CartContext.jsx";
 import { fetchOrders } from "../lib/api.js";
 import { formatNaira } from "../lib/format.js";
 import { STATUS_LABEL } from "../lib/orders.js";
+import { useStoreConfig } from "../lib/storeConfig.js";
+import PayNowButton from "../components/PayNowButton.jsx";
 import "./Account.css";
 
 
@@ -12,6 +14,7 @@ export default function Profile() {
   const { user, loading, logout } = useAuth();
   const { wishlist } = useCart();
   const [orders, setOrders] = useState([]);
+  const { online_payment: onlinePayment } = useStoreConfig();
 
   useEffect(() => {
     if (!user) return;
@@ -72,20 +75,28 @@ export default function Profile() {
                 <Link to="/products" className="btn btn-sm" style={{ marginTop: 18 }}>Start shopping</Link>
               </>
             ) : (
-              <ul className="wishlist-list">
+              <ul className="order-list">
                 {orders.map((order) => {
                   const itemCount = (order.items || []).reduce((sum, item) => sum + item.qty, 0);
                   return (
                     <li key={order.id}>
-                      <div>
+                      <div className="order-row">
                         <strong>#{order.id}</strong>
+                        <strong>{formatNaira(order.total)}</strong>
+                      </div>
+                      <div className="order-row order-meta">
+                        <span>{STATUS_LABEL[order.status] || order.status}</span>
                         <span>{new Date(order.created_at).toLocaleDateString()}</span>
                       </div>
-                      <div>
-                        <span>{STATUS_LABEL[order.status] || order.status}</span>
-                        <span>{formatNaira(order.total)}</span>
-                      </div>
-                      <small>{itemCount} item{itemCount === 1 ? "" : "s"}</small>
+                      <small className="order-meta">
+                        {itemCount} item{itemCount === 1 ? "" : "s"}
+                        {order.payment_status === "paid" && " · Paid by card"}
+                      </small>
+                      {onlinePayment && order.status === "pending" && order.payment_status !== "paid" && (
+                        <PayNowButton orderId={order.id} className="btn btn-sm btn-coral" style={{ marginTop: 8 }}>
+                          Pay now
+                        </PayNowButton>
+                      )}
                     </li>
                   );
                 })}

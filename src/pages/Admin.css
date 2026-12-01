@@ -107,3 +107,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.admin-paid {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+}

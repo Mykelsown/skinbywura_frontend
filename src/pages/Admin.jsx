@@ -99,6 +99,9 @@ function Orders() {
               <div>
                 <h3>#{o.id} · {formatNaira(o.total)}</h3>
                 <small>{new Date(o.created_at).toLocaleString()}</small>
+                {o.payment_status === "paid" && (
+                  <span className="badge badge-lime admin-paid">Paid online{o.paid_at ? ` · ${new Date(o.paid_at).toLocaleDateString()}` : ""}</span>
+                )}
               </div>
               <select
                 aria-label={`Status of order ${o.id}`}

@@ -5,6 +5,8 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { formatNaira } from "../lib/format.js";
 import { SITE } from "../config/site.js";
 import ProductImage from "./ProductImage.jsx";
+import PayNowButton from "./PayNowButton.jsx";
+import { useStoreConfig } from "../lib/storeConfig.js";
 import "./CartDrawer.css";
 
 const EMPTY_DETAILS = { name: "", phone: "", address: "", city: "", state: "", notes: "" };
@@ -12,6 +14,7 @@ const EMPTY_DETAILS = { name: "", phone: "", address: "", city: "", state: "", n
 export default function CartDrawer() {
   const { items, subtotal, isCartOpen, closeCart, removeItem, updateQty, placeOrder } = useCart();
   const { user } = useAuth();
+  const { online_payment: onlinePayment } = useStoreConfig();
   const [step, setStep] = useState("bag"); // bag | details | done
   const [details, setDetails] = useState(EMPTY_DETAILS);
   const [error, setError] = useState("");
@@ -72,8 +75,14 @@ export default function CartDrawer() {
               Order <strong>#{placed?.id}</strong> for <strong>{formatNaira(placed?.total || 0)}</strong> has been
               received. A confirmation email is on its way.
             </p>
+            {onlinePayment && placed?.id && (
+              <>
+                <PayNowButton orderId={placed.id} style={{ width: "100%", marginBottom: 10 }} />
+                <p className="cart-note">Or pay another way:</p>
+              </>
+            )}
             <p className="cart-note">{SITE.paymentNote}</p>
-            <Link to="/profile" className="btn btn-coral" style={{ width: "100%" }} onClick={close}>
+            <Link to="/profile" className={onlinePayment ? "btn btn-outline" : "btn btn-coral"} style={{ width: "100%" }} onClick={close}>
               View my orders
             </Link>
             <Link to="/products" className="btn btn-outline" style={{ width: "100%", marginTop: 10 }} onClick={close}>
