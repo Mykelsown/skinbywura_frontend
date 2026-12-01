@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Image coming soon">
+  <rect width="400" height="400" fill="#fff8f2"/>
+  <rect x="160" y="110" width="80" height="34" rx="8" fill="#1c1410" opacity=".14"/>
+  <rect x="140" y="140" width="120" height="170" rx="22" fill="#1c1410" opacity=".1"/>
+  <text x="200" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" fill="#1c1410" opacity=".45">Image coming soon</text>
+</svg>

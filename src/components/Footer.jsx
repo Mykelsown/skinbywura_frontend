@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { SITE, whatsappLink } from "../config/site.js";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Footer.css";
 
 export default function Footer() {
+  const { user } = useAuth();
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -32,7 +34,7 @@ export default function Footer() {
           <ul>
             <li><Link to="/about">Our Story</Link></li>
             <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/login">Sign In</Link></li>
+            <li>{user ? <Link to="/profile">My Account</Link> : <Link to="/login">Sign In</Link>}</li>
           </ul>
         </div>
 

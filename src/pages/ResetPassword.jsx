@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import * as api from "../lib/api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Auth.css";
 
 export default function ResetPassword() {
@@ -10,6 +11,7 @@ export default function ResetPassword() {
   const [confirm, setConfirm] = useState("");
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const { refresh } = useAuth();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -22,6 +24,8 @@ export default function ResetPassword() {
     try {
       await api.resetPassword({ token, newPassword: password });
       setStatus("done");
+      // A reset signs the account out everywhere, including this tab.
+      refresh().catch(() => {});
     } catch (err) {
       setError(err.message);
       setStatus("idle");

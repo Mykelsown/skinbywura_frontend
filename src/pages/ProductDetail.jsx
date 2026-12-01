@@ -6,6 +6,7 @@ import { useCart } from "../context/CartContext.jsx";
 import { fetchProductById, fetchProducts } from "../lib/api.js";
 import { formatNaira } from "../lib/format.js";
 import ProductCard from "../components/ProductCard.jsx";
+import ProductImage from "../components/ProductImage.jsx";
 import "./ProductDetail.css";
 
 export default function ProductDetail() {
@@ -63,7 +64,7 @@ export default function ProductDetail() {
 
         <div className="product-detail-grid">
           <div className="product-detail-media">
-            <img src={product.image} alt={product.name} />
+            <ProductImage src={product.image} alt={product.name} />
             {product.badge && <span className="badge badge-lime product-badge">{product.badge}</span>}
           </div>
 

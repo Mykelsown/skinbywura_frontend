@@ -4,6 +4,7 @@ import { useCart } from "../context/CartContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { formatNaira } from "../lib/format.js";
 import { SITE } from "../config/site.js";
+import ProductImage from "./ProductImage.jsx";
 import "./CartDrawer.css";
 
 const EMPTY_DETAILS = { name: "", phone: "", address: "", city: "", state: "", notes: "" };
@@ -93,7 +94,7 @@ export default function CartDrawer() {
             <div className="cart-items">
               {items.map((item) => (
                 <div className="cart-item" key={item.id}>
-                  <img src={item.image} alt={item.name} />
+                  <ProductImage src={item.image} alt={item.name} />
                   <div className="cart-item-info">
                     <p className="cart-item-name">{item.name}</p>
                     <p className="cart-item-price">{formatNaira(item.price)}</p>

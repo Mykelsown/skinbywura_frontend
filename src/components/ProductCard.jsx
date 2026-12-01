@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { formatNaira } from "../lib/format.js";
+import ProductImage from "./ProductImage.jsx";
 import "./ProductCard.css";
 
 export default function ProductCard({ product }) {
@@ -10,7 +11,7 @@ export default function ProductCard({ product }) {
   return (
     <div className="product-card">
       <Link to={`/products/${product.id}`} className="product-card-media">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <ProductImage src={product.image} alt={product.name} loading="lazy" />
         {product.badge && (
           <span className={`badge product-badge ${product.badge === "Sale" ? "badge-coral" : "badge-lime"}`}>
             {product.badge}
