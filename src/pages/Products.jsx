@@ -20,6 +20,7 @@ export default function Products() {
   const [maxPriceChoice, setMaxPriceChoice] = useState(null);
   const [filterOpen, setFilterOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const query = searchParams.get("q") || "";
 
   useEffect(() => {
@@ -33,10 +34,16 @@ export default function Products() {
     async function loadProducts() {
       try {
         const data = await fetchProducts();
-        if (active) setProducts(data);
+        if (active) {
+          setProducts(data);
+          setLoadError("");
+        }
       } catch (error) {
         console.error("Failed to load products", error);
-        if (active) setProducts([]);
+        if (active) {
+          setProducts([]);
+          setLoadError(error.message || "Unable to load products");
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -148,6 +155,17 @@ export default function Products() {
             {loading ? (
               <div className="empty-state">
                 <h3>Loading products...</h3>
+              </div>
+            ) : loadError ? (
+              <div className="empty-state" role="alert">
+                <h3>We couldn't load the shop</h3>
+                <p>{loadError}</p>
+                <p>Please refresh the page in a moment.</p>
+              </div>
+            ) : products.length === 0 ? (
+              <div className="empty-state">
+                <h3>New products are on the way</h3>
+                <p>The shop is being stocked. Please check back soon.</p>
               </div>
             ) : filtered.length === 0 ? (
               <div className="empty-state">
