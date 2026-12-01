@@ -12,10 +12,14 @@ import "./CartDrawer.css";
 const EMPTY_DETAILS = { name: "", phone: "", address: "", city: "", state: "", notes: "" };
 
 export default function CartDrawer() {
-  const { items, subtotal, isCartOpen, closeCart, removeItem, updateQty, placeOrder } = useCart();
+  const {
+    items, subtotal, isCartOpen, closeCart, removeItem, updateQty, placeOrder,
+    wishlist, toggleWishlist, addItem, drawerView, setDrawerView,
+  } = useCart();
   const { user } = useAuth();
   const { online_payment: onlinePayment } = useStoreConfig();
   const [step, setStep] = useState("bag"); // bag | details | done
+  const showWishlist = step === "bag" && drawerView === "wishlist";
   const [details, setDetails] = useState(EMPTY_DETAILS);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,11 +66,66 @@ export default function CartDrawer() {
       <aside className={isCartOpen ? "cart-panel open" : "cart-panel"} aria-label="Shopping cart">
         <div className="cart-panel-head">
           <h3>
-            {step === "details" ? "Delivery details" : step === "done" ? "Order placed" : "Your bag"}
-            {step === "bag" && items.length > 0 && ` (${items.length})`}
+            {step === "details" ? "Delivery details" : step === "done" ? "Order placed" : showWishlist ? "Your wishlist" : "Your bag"}
           </h3>
           <button className="icon-close" onClick={close} aria-label="Close cart">×</button>
         </div>
+
+        {step === "bag" && (
+          <div className="drawer-tabs" role="tablist" aria-label="Bag or wishlist">
+            <button role="tab" aria-selected={!showWishlist} className={!showWishlist ? "active" : ""} onClick={() => setDrawerView("bag")}>
+              Bag ({items.reduce((n, i) => n + i.qty, 0)})
+            </button>
+            <button role="tab" aria-selected={showWishlist} className={showWishlist ? "active" : ""} onClick={() => setDrawerView("wishlist")}>
+              Wishlist ({wishlist.length})
+            </button>
+          </div>
+        )}
+
+        {showWishlist && !user && (
+          <div className="cart-empty">
+            <p>Sign in to see the products you have saved.</p>
+            <Link to="/login" className="btn btn-coral btn-sm" onClick={close}>Sign in</Link>
+          </div>
+        )}
+
+        {showWishlist && user && wishlist.length === 0 && (
+          <div className="cart-empty">
+            <p>No favourites yet. Tap the heart on any product to save it here.</p>
+            <Link to="/products" className="btn btn-coral btn-sm" onClick={close}>Browse products</Link>
+          </div>
+        )}
+
+        {showWishlist && user && wishlist.length > 0 && (
+          <div className="cart-items">
+            {wishlist.map((item) => {
+              const inBag = items.some((i) => i.id === item.id);
+              return (
+                <div className="cart-item" key={item.id}>
+                  <Link to={`/products/${item.id}`} onClick={close}>
+                    <ProductImage src={item.image} alt={item.name} />
+                  </Link>
+                  <div className="cart-item-info">
+                    <Link to={`/products/${item.id}`} onClick={close} className="cart-item-name">{item.name}</Link>
+                    <p className="cart-item-price">{formatNaira(item.price)}</p>
+                    <button
+                      className="btn btn-sm wish-move"
+                      onClick={() => {
+                        addItem(item);
+                        toggleWishlist(item);
+                      }}
+                    >
+                      {inBag ? "Add one more to bag" : "Move to bag"}
+                    </button>
+                  </div>
+                  <button className="remove-btn" onClick={() => toggleWishlist(item)} aria-label={`Remove ${item.name} from wishlist`}>
+                    Remove
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
         {step === "done" && (
           <div className="cart-done">
@@ -91,14 +150,14 @@ export default function CartDrawer() {
           </div>
         )}
 
-        {step === "bag" && items.length === 0 && (
+        {step === "bag" && !showWishlist && items.length === 0 && (
           <div className="cart-empty">
             <p>Your bag is empty.</p>
             <Link to="/products" className="btn btn-coral btn-sm" onClick={close}>Start shopping</Link>
           </div>
         )}
 
-        {step === "bag" && items.length > 0 && (
+        {step === "bag" && !showWishlist && items.length > 0 && (
           <>
             <div className="cart-items">
               {items.map((item) => (

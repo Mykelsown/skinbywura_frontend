@@ -194,3 +194,27 @@
     display: inline-flex;
   }
 }
+
+/* Five header icons must fit beside the logo on small phones (320px and up). */
+@media (max-width: 480px) {
+  .site-header-row {
+    gap: 8px;
+  }
+  .header-actions {
+    gap: 0;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header-row .brand {
+    font-size: 1.2rem;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}

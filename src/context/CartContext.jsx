@@ -9,6 +9,8 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [isCartOpen, setCartOpen] = useState(false);
+  // Which list the drawer shows: "bag" or "wishlist".
+  const [drawerView, setDrawerView] = useState("bag");
   const [loaded, setLoaded] = useState(false);
   // Saves run one after another so an older request can never overwrite a newer one.
   const saveQueue = useRef(Promise.resolve());
@@ -90,6 +92,7 @@ export function CartProvider({ children }) {
         },
       ];
     });
+    setDrawerView("bag");
     setCartOpen(true);
   }, [user]);
 
@@ -163,13 +166,22 @@ export function CartProvider({ children }) {
     subtotal,
     itemCount,
     isCartOpen,
+    drawerView,
+    setDrawerView,
     addItem,
     removeItem,
     updateQty,
     clearCart,
     placeOrder,
     toggleWishlist,
-    openCart: () => setCartOpen(true),
+    openCart: () => {
+      setDrawerView("bag");
+      setCartOpen(true);
+    },
+    openWishlist: () => {
+      setDrawerView("wishlist");
+      setCartOpen(true);
+    },
     closeCart: () => setCartOpen(false),
   };
 

@@ -173,3 +173,35 @@
 .cart-note a {
   text-decoration: underline;
 }
+
+/* Bag / wishlist switch */
+.drawer-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 14px 22px 0;
+}
+
+.drawer-tabs button {
+  flex: 1;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 7px 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.drawer-tabs button.active {
+  background: var(--ink);
+  color: var(--peach);
+}
+
+.wish-move {
+  margin-top: 8px;
+}
+
+.cart-item-info a.cart-item-name {
+  display: block;
+}
