@@ -111,3 +111,8 @@
     gap: 6px;
   }
 }
+
+.footer-legal a {
+  color: inherit;
+  text-decoration: underline;
+}

@@ -49,6 +49,9 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} SkinByWura. All rights reserved.</p>
+        <p className="footer-legal">
+          <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms &amp; returns</Link>
+        </p>
         <p>{SITE.location}</p>
       </div>
     </footer>

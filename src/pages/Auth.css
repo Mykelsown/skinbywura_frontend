@@ -59,3 +59,13 @@
   font-weight: 600;
   margin: -8px 0 18px;
 }
+
+.auth-legal {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.auth-legal a {
+  text-decoration: underline;
+}

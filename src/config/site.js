@@ -20,6 +20,12 @@ export const SITE = {
     "We'll email you payment and delivery details after you place your order.",
   // Turn on only when you have real customer reviews to show.
   showReviews: env.VITE_SHOW_REVIEWS === "true",
+  // Legal pages. legalName is the registered business name, if different from the shop name.
+  legalName: env.VITE_LEGAL_NAME || "SkinByWura",
+  // The shop's own returns and refunds policy, in plain words. Empty shows a neutral "contact us" line.
+  returnsPolicy: env.VITE_RETURNS_POLICY || "",
+  // Date shown as "Last updated" on the Privacy and Terms pages. Change it when the wording changes.
+  legalUpdated: env.VITE_LEGAL_UPDATED || "1 December 2026",
 };
 
 export function whatsappLink() {

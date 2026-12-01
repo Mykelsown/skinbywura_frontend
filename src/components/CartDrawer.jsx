@@ -162,6 +162,10 @@ export default function CartDrawer() {
               <strong>{formatNaira(subtotal)}</strong>
             </div>
             <p className="cart-note">{SITE.paymentNote}</p>
+            <p className="cart-note">
+              By placing an order you agree to our <Link to="/terms" onClick={close}>terms</Link> and{" "}
+              <Link to="/privacy" onClick={close}>privacy policy</Link>.
+            </p>
             <button className="btn btn-coral" type="submit" style={{ width: "100%" }} disabled={isSubmitting}>
               {isSubmitting ? "Placing order..." : "Place order"}
             </button>

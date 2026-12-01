@@ -55,6 +55,9 @@ export default function Signup() {
             <label htmlFor="password">Password</label>
             <input id="password" type="password" minLength={8} maxLength={72} autoComplete="new-password" value={form.password} onChange={update("password")} />
           </div>
+          <p className="auth-legal">
+            By creating an account you agree to our <Link to="/terms">terms</Link> and <Link to="/privacy">privacy policy</Link>.
+          </p>
           <button className="btn btn-coral" type="submit" disabled={loading} style={{ width: "100%" }}>
             {loading ? "Creating account…" : "Create account"}
           </button>

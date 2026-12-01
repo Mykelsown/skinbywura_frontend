@@ -1,0 +1,42 @@
+.legal-page h1 {
+  font-size: 2rem;
+  margin-top: 8px;
+}
+
+.legal-updated {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin: 6px 0 28px;
+}
+
+.legal-page h2 {
+  font-size: 1.25rem;
+  margin: 32px 0 10px;
+}
+
+.legal-page p,
+.legal-page li {
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.legal-page p + p {
+  margin-top: 12px;
+}
+
+.legal-page ul {
+  list-style: disc;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.legal-page a {
+  text-decoration: underline;
+}
+
+.legal-pre {
+  white-space: pre-wrap;
+}
